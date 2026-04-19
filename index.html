@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكنق دودي</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family:Tahoma, Arial;
+    background:linear-gradient(135deg,#ff9ecf,#ffc0e6,#ffd6f2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+    z-index:2;
+}
+
+h1{
+    color:white;
+    font-size:38px;
+    text-shadow:0 0 10px #ff4da6;
+    animation:pulse 1.5s infinite;
+}
+
+.repeat{
+    color:white;
+    font-size:24px;
+    margin-top:20px;
+    line-height:1.8;
+    text-shadow:0 0 8px #ff66b3;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+.heart{
+    position:absolute;
+    font-size:30px;
+    animation:float 2s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes float{
+    0%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:translateY(-150px) scale(1.8);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>الكنق دودي الحلوه الاموره الكيوت 💖</h1>
+
+<div class="repeat">
+الكنق دودي الحلوه الاموره الكيوت 💕<br>
+الكنق دودي الحلوه الاموره الكيوت 💕<br>
+الكنق دودي الحلوه الاموره الكيوت 💕<br>
+الكنق دودي الحلوه الاموره الكيوت 💕<br>
+الكنق دودي الحلوه الاموره الكيوت 💕
+</div>
+</div>
+
+<script>
+document.addEventListener("click", function(e){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = e.pageX + "px";
+    heart.style.top = e.pageY + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },2000);
+});
+</script>
+
+</body>
+</html>
